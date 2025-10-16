@@ -1,0 +1,110 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MÚLTIPLOS EN EQUILIBRIO</title>
+  <style>
+    body{margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#5b9df9,#7ef29d);color:#222;text-align:center;}
+    header{padding:40px;color:white;background:linear-gradient(135deg,#ff6b6b,#ffd166);}
+    h1{margin:0;font-size:2em;}
+    .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:40px 0;}
+    .menu a{background:white;color:#222;padding:15px 25px;border-radius:10px;font-weight:bold;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,0.2);transition:0.3s;}
+    .menu a:hover{transform:scale(1.1);background:#ffd166;}
+    section{display:none;max-width:800px;margin:30px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.2);text-align:left;}
+    section.active{display:block;}
+    button.volver{background:#ff6b6b;color:white;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:20px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MÚLTIPLOS EN EQUILIBRIO</h1>
+    <p>Jenga Matemático para aprender el Mínimo Común Múltiplo (MCM)</p>
+  </header>  <div class="menu">
+    <a href="#" data-target="quees">¿Qué es?</a>
+    <a href="#" data-target="integrantes">Integrantes</a>
+    <a href="#" data-target="nivel">Nivel Educativo</a>
+    <a href="#" data-target="pensamiento">Pensamiento Matemático</a>
+    <a href="#" data-target="objetivos">Objetivos</a>
+    <a href="#" data-target="estructura">Estructura Física</a>
+    <a href="#" data-target="manual">Manual de Instrucciones</a>
+  </div>  <section id="quees">
+    <h2>¿Qué es "Múltiplos en equilibrio"?</h2>
+    <p>“Múltiplos en equilibrio” combina el juego Jenga con actividades para practicar el Mínimo Común Múltiplo (MCM). Su objetivo es fortalecer el aprendizaje de forma práctica, colaborativa y divertida.</p>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="integrantes">
+    <h2>Integrantes</h2>
+    <ul>
+      <li>Helen Saray Zuluaga Rodrígues</li>
+      <li>Angie Katherine Navarro Marín</li>
+      <li>Gabriela Alejo Blanco</li>
+      <li>Cristhian Adrián Montañez Tabares</li>
+    </ul>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="nivel">
+    <h2>Nivel Educativo al que va dirigido</h2>
+    <p>El Jenga del MCM está diseñado para estudiantes de sexto y séptimo grado. Busca fortalecer la comprensión del Mínimo Común Múltiplo de manera práctica, divertida e interactiva.</p>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="pensamiento">
+    <h2>Pensamiento Matemático</h2>
+    <h3>Pensamiento numérico</h3>
+    <p>Los estudiantes deben calcular el MCM, trabajando con múltiplos y divisores.</p>
+    <h3>Pensamiento variacional</h3>
+    <p>Se identifican patrones en los múltiplos y se reconoce el primer múltiplo común.</p>
+    <h3>Pensamiento aleatorio</h3>
+    <p>La elección de tarjetas introduce un componente de probabilidad.</p>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="objetivos">
+    <h2>Objetivos</h2>
+    <h3>Objetivo general</h3>
+    <p>Favorecer el aprendizaje del Mínimo Común Múltiplo mediante una dinámica lúdica.</p>
+    <h3>Objetivos específicos</h3>
+    <ul>
+      <li>Diseñar actividades basadas en el cálculo del MCM.</li>
+      <li>Promover habilidades de razonamiento lógico y resolución de problemas.</li>
+      <li>Fomentar la colaboración y el trabajo en equipo.</li>
+    </ul>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="estructura">
+    <h2>Estructura Física</h2>
+    <p>El juego incluye:</p>
+    <ul>
+      <li>54 piezas de madera numeradas con resultados de MCM.</li>
+      <li>Tarjetas laminadas con ejercicios matemáticos.</li>
+      <li>Manual de instrucciones con reglas y guías.</li>
+    </ul>
+    <button class="volver">Volver al menú</button>
+  </section>  <section id="manual">
+    <h2>Manual de Instrucciones</h2>
+    <ol>
+      <li>Armar la torre de Jenga.</li>
+      <li>Tomar una carta con un problema matemático.</li>
+      <li>Calcular el MCM de los números del problema.</li>
+      <li>Retirar el bloque numerado con ese resultado.</li>
+      <li>Si la torre se derrumba, gana el equipo con más aciertos.</li>
+    </ol>
+    <button class="volver">Volver al menú</button>
+  </section>  <script>
+    const menuLinks = document.querySelectorAll('.menu a');
+    const sections = document.querySelectorAll('section');
+    const volverBtns = document.querySelectorAll('.volver');
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = link.dataset.target;
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+        document.querySelector('.menu').style.display = 'none';
+      });
+    });
+
+    volverBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.querySelector('.menu').style.display = 'flex';
+      });
+    });
+  </script></body>
+</html>
